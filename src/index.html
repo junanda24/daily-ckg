@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>CKG! — Cek Kesehatan Gratis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF7EF; --surface:#FFFFFF; --ink:#0E3B2E; --ink-soft:#33544A; --muted:#5A6E66;
+  --teal:#0E7C66; --teal-dark:#0A5F4E; --teal-soft:#E3F2ED; --coral:#E4572E; --coral-deep:#C7431F; --coral-soft:#FDEEE8;
+  --yellow:#F6C445; --line:#E7DFCF; --radius:18px;
+  --bottom-padding:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 56px}
+h1{font-size:clamp(30px,8.4vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.01em;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}
+.section{margin-top:44px}
+.section-sub{color:var(--muted);margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:16px;border-radius:999px;padding:13px 24px;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--coral-deep);color:#fff}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-dark)}
+.btn-ghost{background:transparent;color:var(--teal-dark);border:2px solid var(--teal)}
+.btn-small{padding:9px 16px;font-size:14px;min-height:40px}
+/* HERO */
+.hero{padding:34px 0 8px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#FBF7EF;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;margin-bottom:18px}
+.hero-badge svg{flex:none}
+.hero p.lead{font-size:17px;color:var(--ink-soft);max-width:34em}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
+.stat-band{background:var(--ink);color:#FBF7EF;border-radius:var(--radius);padding:22px;margin-top:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.stat-num{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.stat-num .plus{color:var(--yellow)}
+.stat-band p{margin:0;color:#D8E6DF;font-size:14.5px;max-width:22em}
+.progress-track{background:#2A5546;border-radius:99px;height:10px;overflow:hidden;margin-top:10px;width:100%}
+.progress-fill{background:var(--yellow);height:100%;width:0;transition:width 1.2s ease;border-radius:99px}
+/* FORM */
+label.f-label{display:block;font-weight:700;font-size:14.5px;margin:16px 0 6px}
+label.f-label:first-of-type{margin-top:4px}
+input[type="text"],input[type="date"],select{width:100%;font-family:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type="date"]{min-height:48px}
+.radio-row{display:flex;gap:10px}
+.radio-pill{flex:1}
+.radio-pill input{position:absolute;opacity:0;pointer-events:none}
+.radio-pill span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer;padding:10px}
+.radio-pill input:checked+span{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-dark)}
+.radio-pill input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.error-box{display:none;background:var(--coral-soft);border:1.5px solid var(--coral);color:#8F2E10;border-radius:12px;padding:12px 14px;font-weight:600;margin-top:16px}
+.error-box.show{display:block}
+.form-actions{margin-top:20px}
+.form-actions .btn{width:100%}
+/* RESULT */
+.result-card{display:none;margin-top:18px;border-radius:var(--radius);padding:24px 20px}
+.result-card.show{display:block}
+.result-card.berhak{background:var(--ink);color:#FBF7EF}
+.result-card.berhak p,.result-card.berhak li{color:#E4EFE9}
+.result-card.dipakai{background:#FFF6DC;border:1.5px solid var(--yellow);color:var(--ink)}
+.result-head{display:flex;gap:18px;align-items:center}
+.ring-wrap{flex:none;text-align:center}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{stroke:#2A5546}
+.result-card.dipakai .ring-bg{stroke:#EBD9A0}
+.ring-fg{stroke:var(--yellow);stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.ring-num{font-size:20px;font-weight:800;margin-top:-52px;position:relative}
+.ring-cap{font-size:12px;margin-top:26px;color:inherit;opacity:.85}
+.result-status{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:6px}
+.tag{display:inline-block;background:var(--yellow);color:var(--ink);font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.tag-teal{background:var(--teal-soft);color:var(--teal-dark)}
+.check-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:7px}
+.check-list li{display:flex;gap:9px;align-items:flex-start;font-size:15px}
+.check-list svg{flex:none;margin-top:3px}
+.note-box{border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+.result-card.berhak .note-box{background:#174534}
+.result-card.dipakai .note-box{background:#FFFDF4;border:1px solid var(--yellow)}
+.btn-sudah{width:100%;margin-top:16px;background:var(--yellow);color:var(--ink)}
+.btn-sudah:hover{background:#EFB92F}
+/* FAMILY */
+.fam-item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fam-item:last-of-type{border-bottom:none}
+.fam-avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.fam-info{flex:1;min-width:0}
+.fam-name{background:none;border:none;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;padding:6px 0;text-align:left;min-height:36px}
+.fam-name:hover{color:var(--teal-dark);text-decoration:underline}
+.fam-meta{font-size:13.5px;color:var(--muted)}
+.fam-status{font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.st-ok{background:var(--teal-soft);color:var(--teal-dark)}
+.st-used{background:#FFF0D6;color:#7A5200}
+.icon-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#8F2E10}
+.empty-note{color:var(--muted);font-size:15px;padding:6px 0 2px}
+/* ACCORDION */
+.acc{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin-bottom:12px;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;gap:12px;min-height:56px}
+.acc summary::-webkit-details-marker{display:none}
+.acc-title{flex:1;font-weight:800;font-size:16.5px}
+.acc-age{display:block;font-weight:600;font-size:13.5px;color:var(--muted)}
+.acc-chev{flex:none;transition:transform .25s ease;color:var(--teal)}
+.acc[open ] .acc-chev{transform:rotate(180deg)}
+.acc-body{padding:0 20px 20px}
+.acc-body ul{margin:0 0 12px;padding-left:20px}
+.acc-body li{margin-bottom:4px;font-size:15px}
+.place-line{display:flex;gap:9px;background:var(--teal-soft);border-radius:12px;padding:11px 13px;font-size:14.5px;font-weight:600;color:var(--teal-dark)}
+.place-line svg{flex:none;margin-top:2px}
+/* VALUE */
+.val-item{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin-bottom:12px;overflow:hidden}
+.val-item summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.val-item summary::-webkit-details-marker{display:none}
+.val-name{flex:1;font-weight:800;font-size:16.5px;min-width:140px}
+.val-total{font-size:20px;font-weight:800;color:var(--teal-dark)}
+.val-body{padding:0 20px 18px}
+.val-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.val-row:last-of-type{border-bottom:none}
+.val-row .price{font-weight:700;white-space:nowrap}
+.val-note{font-size:13.5px;color:var(--muted)}
+.disclaimer-label{background:#FFF6DC;border:1px solid var(--yellow);border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;margin-bottom:16px}
+/* STEPS */
+.path-block{margin-bottom:26px}
+.path-block:last-child{margin-bottom:0}
+.path-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.path-icon{flex:none;width:46px;height:46px;border-radius:14px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;color:var(--teal-dark)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+ol.steps li{counter-increment:step;position:relative;padding:9px 0 9px 42px;font-size:15px;min-height:28px}
+ol.steps li::before{content:counter(step);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#FBF7EF;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.wa-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:6px 0 14px}
+.wa-number{flex:1;min-width:180px;background:var(--bg);border:1.5px dashed var(--teal);border-radius:12px;display:flex;align-items:center;padding:10px 16px;font-weight:800;font-size:18px;letter-spacing:.02em}
+.warn-box{background:var(--coral-soft);border:1.5px solid var(--coral);border-radius:14px;padding:14px 16px;display:flex;gap:11px;font-size:14.5px;margin-top:18px}
+.warn-box svg{flex:none;margin-top:2px;color:var(--coral)}
+.warn-box strong{color:#8F2E10}
+/* CHECKLIST */
+.cl-progress{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.cl-track{flex:1;background:var(--teal-soft);height:12px;border-radius:99px;overflow:hidden}
+.cl-fill{background:var(--teal);height:100%;width:0;transition:width .4s ease}
+.cl-count{font-weight:800;white-space:nowrap}
+.cl-item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:48px}
+.cl-item:last-of-type{border-bottom:none}
+.cl-item input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teal);cursor:pointer}
+.cl-item .cl-text{font-size:15.5px;font-weight:600}
+.cl-item .cl-sub{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.cl-item input:checked~.cl-textwrap .cl-text{text-decoration:line-through;color:var(--muted)}
+/* MYTH */
+.myth{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:18px 20px;margin-bottom:12px}
+.myth-claim{display:flex;gap:10px;font-weight:700;margin-bottom:8px}
+.myth-claim svg{flex:none;margin-top:3px;color:var(--coral)}
+.myth-fact{display:flex;gap:10px;font-size:15px;color:var(--ink-soft)}
+.myth-fact svg{flex:none;margin-top:3px;color:var(--teal)}
+.verdict{font-size:12px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--coral-soft);color:#8F2E10;height:fit-content;white-space:nowrap}
+.verdict-fact{background:var(--teal-soft);color:var(--teal-dark)}
+/* AFTER */
+.after-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.after-row:last-child{border-bottom:none}
+.after-dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:6px}
+.after-row p{font-size:15px;color:var(--ink-soft);margin:0}
+/* FOOTER */
+footer{margin-top:52px;border-top:2px solid var(--line);padding-top:22px;font-size:14px;color:var(--muted)}
+footer a{color:var(--teal-dark);font-weight:700}
+.contact-line{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0}
+/* CONFETTI */
+#confetti{position:fixed;top:0;left:0;width:100%;height:100%;max-width:100vw;pointer-events:none;z-index:60;overflow:hidden}
+html,body{overflow-x:clip}
+.confetti-piece{position:absolute;top:-16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .confetti-piece{animation:none;display:none}
+  *{transition:none!important}
+}
+@media (min-width:560px){
+  .check-list{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div id="confetti" aria-hidden="true"></div>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F6C445" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
+      Program Cek Kesehatan Gratis — Kementerian Kesehatan RI
+    </div>
+    <h1>Hadiah ulang tahun dari negara, ternyata bisa diambil kapan saja.</h1>
+    <p class="lead">Cek Kesehatan Gratis (CKG) adalah pemeriksaan kesehatan lengkap tanpa biaya, sekali setahun, untuk semua umur — bayi baru lahir sampai lansia. Peserta maupun bukan peserta BPJS/JKN sama-sama bisa, tanpa surat rujukan.</p>
+    <div class="hero-facts">
+      <span class="chip">Gratis, dibiayai APBN/APBD</span>
+      <span class="chip">Sekali setahun, semua umur</span>
+      <span class="chip">Tanpa rujukan</span>
+      <span class="chip">Sejak 9 Februari 2026: daftar kapan saja</span>
+    </div>
+    <a class="btn btn-primary" href="#cek-jatah">Cek jatahku
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+    </a>
+    <div class="stat-band">
+      <div>
+        <div class="stat-num"><span id="countUp">0</span><span class="plus"> juta+</span></div>
+        <p>warga sudah ikut CKG per 1 November 2026</p>
+      </div>
+      <div style="flex:1;min-width:200px">
+        <p style="max-width:none">Target tahun 2026: <strong style="color:#FBF7EF">130 juta warga</strong>. Kamu bisa jadi bagian dari angka berikutnya — jatahmu tahun ini masih menunggu.</p>
+        <div class="progress-track"><div class="progress-fill" id="targetFill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CEK JATAHKU -->
+  <section class="section" id="cek-jatah">
+    <h2>Cek Jatahku</h2>
+    <p class="section-sub">Isi tanggal lahirmu, langsung ketahuan: kamu masuk kelompok mana, dapat pemeriksaan apa saja, dan berapa hari lagi ke ulang tahun berikutnya.</p>
+    <div class="card">
+      <form id="jatahForm" novalidate>
+        <label class="f-label" for="fNama">Nama <span style="color:var(--muted);font-weight:500">(opsional)</span></label>
+        <input type="text" id="fNama" placeholder="Mis. Sari" autocomplete="name">
+        <label class="f-label" for="fDob">Tanggal lahir</label>
+        <input type="date" id="fDob">
+        <label class="f-label" id="jkLabel">Jenis kelamin</label>
+        <div class="radio-row" role="radiogroup" aria-labelledby="jkLabel">
+          <label class="radio-pill"><input type="radio" name="jk" value="Perempuan" checked><span>Perempuan</span></label>
+          <label class="radio-pill"><input type="radio" name="jk" value="Laki-laki"><span>Laki-laki</span></label>
+        </div>
+        <div class="error-box" id="formError" role="alert"></div>
+        <div class="form-actions"><button type="submit" class="btn btn-teal">Lihat jatah &amp; pemeriksaanku</button></div>
+      </form>
+
+      <div class="result-card" id="resultCard" aria-live="polite">
+        <div class="result-head">
+          <div class="ring-wrap" aria-hidden="true">
+            <svg width="92" height="92" viewBox="0 0 92 92">
+              <circle class="ring-bg" cx="46" cy="46" r="40" fill="none" stroke-width="9"/>
+              <circle class="ring-fg" id="ringFg" cx="46" cy="46" r="40" fill="none" stroke-width="9" stroke-dasharray="251.3" stroke-dashoffset="251.3"/>
+            </svg>
+            <div class="ring-num" id="ringNum">–</div>
+            <div class="ring-cap">hari ke ulang<br>tahun berikutnya</div>
+          </div>
+          <div>
+            <span class="tag" id="resultTag">Jatah tahun ini</span>
+            <div class="result-status" id="resultStatus"></div>
+            <p id="resultMeta" style="margin:0"></p>
+          </div>
+        </div>
+        <h3 style="margin-top:20px">Pemeriksaan yang kamu dapat</h3>
+        <ul class="check-list" id="resultChecks"></ul>
+        <div class="note-box" id="resultNote" style="display:none"></div>
+        <button type="button" class="btn btn-sudah" id="btnSudah">Saya sudah cek tahun ini</button>
+        <p id="nextJatah" style="display:none;margin:14px 0 0;font-weight:700"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KELUARGA -->
+  <section class="section" id="keluarga">
+    <h2>Keluarga Saya</h2>
+    <p class="section-sub">Simpan sampai 6 profil keluarga supaya tidak perlu mengisi tanggal lahir berulang kali. Ketuk nama profil untuk mengisi formulir Cek Jatahku. Data hanya tersimpan di HP kamu.</p>
+    <div class="card">
+      <div id="famList"></div>
+      <p class="empty-note" id="famEmpty">Belum ada profil tersimpan. Tambahkan anggota keluarga di bawah ini.</p>
+      <form id="famForm" novalidate style="margin-top:10px">
+        <label class="f-label" for="famNama">Nama</label>
+        <input type="text" id="famNama" placeholder="Mis. Ayah">
+        <label class="f-label" for="famDob">Tanggal lahir</label>
+        <input type="date" id="famDob">
+        <label class="f-label">Jenis kelamin</label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="famJk" value="Perempuan" checked><span>Perempuan</span></label>
+          <label class="radio-pill"><input type="radio" name="famJk" value="Laki-laki"><span>Laki-laki</span></label>
+        </div>
+        <div class="error-box" id="famError" role="alert"></div>
+        <div class="form-actions"><button type="submit" class="btn btn-ghost" style="width:100%">+ Tambah profil keluarga</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- KELOMPOK USIA -->
+  <section class="section" id="kelompok">
+    <h2>Pemeriksaan per Kelompok Usia</h2>
+    <p class="section-sub">Isi pemeriksaan berbeda di tiap tahap usia. Buka kelompokmu untuk melihat daftar lengkapnya.</p>
+    <div id="accWrap"></div>
+    <div class="warn-box" style="background:#FFF6DC;border-color:var(--yellow)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A5200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg>
+      <p style="margin:0"><strong style="color:#7A5200">Perlu tahu:</strong> ibu hamil dan bayi usia 1–11 bulan tidak memakai jalur CKG ini — keduanya punya jalur Kesehatan Ibu dan Anak (KIA) sendiri di puskesmas.</p>
+    </div>
+  </section>
+
+  <!-- NILAI -->
+  <section class="section" id="nilai">
+    <h2>Berapa Nilainya Kalau Bayar Sendiri?</h2>
+    <p class="section-sub">Pemeriksaan yang sama di lab atau klinik swasta bisa menghabiskan ratusan ribu sampai jutaan rupiah. Di CKG, semuanya Rp 0.</p>
+    <div class="disclaimer-label">Perkiraan harga pasaran lab/klinik 2026 — bisa berbeda di tiap daerah.</div>
+    <div id="valWrap"></div>
+  </section>
+
+  <!-- CARA DAFTAR -->
+  <section class="section" id="daftar">
+    <h2>Cara Daftar</h2>
+    <p class="section-sub">Tiga jalur resmi. Pilih yang paling mudah buatmu — semuanya gratis dan tanpa surat rujukan. Bisa juga lewat situs <a href="https://ayockg.kemkes.go.id" target="_blank" rel="noopener" style="color:var(--teal-dark);font-weight:700">ayockg.kemkes.go.id</a>.</p>
+    <div class="card">
+      <div class="path-block">
+        <div class="path-head">
+          <div class="path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+          <h3>Aplikasi SATUSEHAT Mobile</h3>
+        </div>
+        <ol class="steps">
+          <li>Unduh aplikasi SATUSEHAT Mobile, lalu masuk dengan akunmu.</li>
+          <li>Pilih menu <strong>Fitur</strong>, lalu <strong>Pendaftaran</strong> Cek Kesehatan Gratis.</li>
+          <li>Lengkapi data identitas.</li>
+          <li>Pilih jadwal, isi nomor WhatsApp yang aktif, dan pilih puskesmas tujuan.</li>
+          <li>Tiket pendaftaran terbit di aplikasi.</li>
+          <li>Isi skrining mandiri yang muncul setelah tiket terbit.</li>
+          <li>Datang ke puskesmas sesuai jadwal yang dipilih.</li>
+        </ol>
+      </div>
+      <div class="path-block">
+        <div class="path-head">
+          <div class="path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <h3>WhatsApp Resmi Kemenkes</h3>
+        </div>
+        <div class="wa-row">
+          <div class="wa-number" id="waNumber">0811-1050-0567</div>
+          <button type="button" class="btn btn-teal btn-small" id="btnCopyWa" style="min-height:48px">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyLabel">Salin nomor</span>
+          </button>
+        </div>
+        <ol class="steps">
+          <li>Kirim pesan apa saja ke nomor WhatsApp resmi Kemenkes di atas.</li>
+          <li>Pilih menu <strong>Cek Kesehatan Gratis</strong> pada chatbot.</li>
+          <li>Pilih <strong>2</strong> bila belum punya tiket, atau <strong>1</strong> bila sudah punya tiket.</li>
+          <li>Ikuti petunjuk chatbot sampai tiket dan jadwalmu terbit.</li>
+        </ol>
+      </div>
+      <div class="path-block">
+        <div class="path-head">
+          <div class="path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 9v4"/><path d="M10 11h4"/></svg></div>
+          <h3>Datang Langsung ke Puskesmas</h3>
+        </div>
+        <ol class="steps">
+          <li>Datang ke puskesmas terdekat pada jam layanan.</li>
+          <li>Bawa KTP, KIA, atau Kartu Keluarga (KK).</li>
+          <li>Sampaikan ke petugas bahwa kamu ingin ikut Cek Kesehatan Gratis — petugas akan membantu pendaftaran di tempat.</li>
+        </ol>
+      </div>
+      <div class="warn-box">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <p style="margin:0"><strong>Waspada penipuan:</strong> Kemenkes hanya mengirim pesan CKG dari nomor ini. Jangan daftar lewat tautan atau nomor lain di media sosial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="section" id="persiapan">
+    <h2>Checklist Persiapan</h2>
+    <p class="section-sub">Siapkan ini sebelum berangkat supaya proses di puskesmas lancar. Centang yang sudah siap — tersimpan otomatis di HP kamu.</p>
+    <div class="card">
+      <div class="cl-progress">
+        <div class="cl-track"><div class="cl-fill" id="clFill"></div></div>
+        <div class="cl-count" id="clCount">0 dari 7 siap</div>
+      </div>
+      <div id="clList"></div>
+      <button type="button" class="btn btn-ghost btn-small" id="btnResetCl" style="margin-top:16px">Reset checklist</button>
+    </div>
+  </section>
+
+  <!-- MITOS -->
+  <section class="section" id="mitos">
+    <h2>Mitos vs Fakta</h2>
+    <p class="section-sub">Lima kabar yang paling sering bikin orang menunda cek. Semuanya keliru.</p>
+    <div id="mythWrap"></div>
+  </section>
+
+  <!-- SETELAH CEK -->
+  <section class="section" id="setelah">
+    <h2>Setelah Cek, Terus Apa?</h2>
+    <p class="section-sub">Hasil pemeriksaanmu menentukan langkah berikutnya. Tiga kemungkinan jalurnya begini:</p>
+    <div class="card">
+      <div class="after-row">
+        <span class="after-dot" style="background:var(--teal)"></span>
+        <div>
+          <h3>Hasil normal</h3>
+          <p>Bagus — pertahankan gaya hidupmu. Jatah CKG berikutnya bisa diambil lagi tahun depan, dan kamu akan diingatkan lewat SATUSEHAT Mobile atau WhatsApp.</p>
+        </div>
+      </div>
+      <div class="after-row">
+        <span class="after-dot" style="background:var(--yellow)"></span>
+        <div>
+          <h3>Ada faktor risiko</h3>
+          <p>Misalnya tekanan darah mulai naik atau gula darah di ambang batas. Kamu mendapat edukasi dan arahan perubahan gaya hidup dari petugas, lalu dipantau pada kunjungan berikutnya — belum tentu perlu obat.</p>
+        </div>
+      </div>
+      <div class="after-row">
+        <span class="after-dot" style="background:var(--coral)"></span>
+        <div>
+          <h3>Ditemukan penyakit</h3>
+          <p>Kamu dirujuk untuk pengobatan di fasilitas kesehatan. Obat hipertensi, diabetes, dan kolesterol <strong>gratis sampai 15 hari pertama</strong>, lalu pengobatan dilanjutkan melalui JKN/BPJS Kesehatan.</p>
+        </div>
+      </div>
+      <div class="contact-line" style="margin-top:16px">
+        <span>Butuh bantuan? Halo Kemenkes <a href="tel:1500567">1500-567</a></span>
+        <span>Email: <a href="mailto:helpdesk@kemkes.go.id">helpdesk@kemkes.go.id</a></span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong style="color:var(--ink)">Bukan situs resmi pemerintah. Bukan pengganti saran medis. Data profil hanya tersimpan di HP kamu.</strong></p>
+    <p>Kanal resmi: <a href="https://satusehat.kemkes.go.id" target="_blank" rel="noopener">satusehat.kemkes.go.id</a> · <a href="https://ayockg.kemkes.go.id" target="_blank" rel="noopener">ayockg.kemkes.go.id</a></p>
+    <p>Sumber: Keputusan Menteri Kesehatan HK.01.07/MENKES/84/2026 dan pusat bantuan SATUSEHAT. Diperiksa 14 Oktober 2026.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var LS_PROFILES="ckg_profiles_v1", LS_CHECK="ckg_checklist_v1", LS_SUDAH="ckg_sudah_v1";
+
+var GROUPS=[
+ {id:"bayi",name:"Bayi Baru Lahir",ageLabel:"2 hari",
+  items:["Skrining kekurangan hormon tiroid bawaan","Skrining hormon adrenal bawaan","Skrining kekurangan enzim G6PD","Skrining penyakit jantung bawaan kritis","Pemeriksaan bayi kuning (bilirubin)","Penimbangan berat lahir","Imunisasi hepatitis B (HB0)"],
+  place:"Fasilitas kesehatan tempat persalinan."},
+ {id:"balita",name:"Balita & Anak Prasekolah",ageLabel:"1–6 tahun",
+  items:["Pemeriksaan pertumbuhan","Pemeriksaan perkembangan","Skrining tuberkulosis","Pemeriksaan telinga","Pemeriksaan mata","Pemeriksaan gigi","Gula darah (mulai usia 2 tahun)","Anemia dan talasemia (usia 2 tahun)","Skrining kusta","Skrining skabies","Skrining frambusia","Pemeriksaan status imunisasi"],
+  place:"Puskesmas/FKTP, sekali setahun."},
+ {id:"sekolah",name:"Anak Sekolah & Remaja",ageLabel:"7–17 tahun",
+  items:["Pemeriksaan telinga","Pemeriksaan mata","Pemeriksaan gigi","Skrining kesehatan jiwa","Pemeriksaan gizi","Pengukuran tekanan darah","Skrining tuberkulosis","Skrining diabetes","Anemia dan talasemia (SMP/SMA)"],
+  place:"Di sekolah, lewat program CKG Sekolah — didaftarkan oleh orang tua/wali."},
+ {id:"dewasa",name:"Dewasa",ageLabel:"18–59 tahun",
+  items:["Pengukuran tekanan darah","Gula darah","Pemeriksaan status gizi","Penilaian kebiasaan merokok","Penilaian aktivitas fisik","Pemeriksaan gigi","Pemeriksaan mata","Pemeriksaan telinga","Skrining kesehatan jiwa","Skrining tuberkulosis","Skrining hepatitis B dan C","Skrining kanker payudara dan leher rahim (perempuan, mulai 30 tahun)","Skrining kanker paru dan usus (mulai 45 tahun)","Skrining jantung, ginjal, dan risiko stroke (mulai 40 tahun bagi penyandang hipertensi/diabetes)"],
+  place:"Puskesmas/FKTP, tempat kerja, Posyandu, atau kampus; sekali setahun."},
+ {id:"lansia",name:"Lansia",ageLabel:"60 tahun ke atas",
+  items:["Semua pemeriksaan dewasa (kecuali skrining calon pengantin)","Pemeriksaan geriatri"],
+  place:"Puskesmas/FKTP atau Posyandu; sekali setahun."}
+];
+
+var VALUE=[
+ {id:"bayi",name:"Bayi Baru Lahir",special:"Nilai deteksi dini kondisi bawaan tidak bisa dinilai dengan uang. Skrining di hari-hari pertama kehidupan bisa mencegah kecacatan dan menyelamatkan nyawa — dan di CKG semuanya gratis.",rows:[]},
+ {id:"balita",name:"Balita & Anak Prasekolah (1–6 tahun)",rows:[
+   ["Pemeriksaan fisik: pertumbuhan, perkembangan, telinga, mata, gigi",0,"biasanya sudah termasuk"],
+   ["Gula darah (mulai usia 2 tahun)",50000,""],
+   ["Hemoglobin — skrining anemia",35000,""] ]},
+ {id:"sekolah",name:"Anak Sekolah & Remaja (7–17 tahun)",rows:[
+   ["Pemeriksaan fisik: telinga, mata, gigi, jiwa, gizi, tekanan darah",0,"biasanya sudah termasuk"],
+   ["Gula darah puasa — skrining diabetes",50000,""],
+   ["Hemoglobin — skrining anemia",35000,""],
+   ["Darah lengkap — skrining talasemia",130000,""] ]},
+ {id:"dewasa",name:"Dewasa (18–59 tahun)",rows:[
+   ["Pemeriksaan fisik: tekanan darah, gigi, mata, telinga, kesehatan jiwa",0,"biasanya sudah termasuk"],
+   ["Gula darah puasa",50000,""],
+   ["Profil lipid lengkap (kolesterol)",260000,""],
+   ["HbA1c",190000,""],
+   ["Darah lengkap",130000,""],
+   ["Hepatitis B (HBsAg)",150000,""],
+   ["Hepatitis C",150000,""],
+   ["Hemoglobin — skrining anemia",35000,""],
+   ["Skrining kanker serviks (perempuan 30+)",250000,""],
+   ["Skrining kanker usus/paru (45+)",200000,""] ]},
+ {id:"lansia",name:"Lansia (60+ tahun)",rows:[
+   ["Pemeriksaan fisik + geriatri: tekanan darah, gigi, mata, telinga, kesehatan jiwa",0,"biasanya sudah termasuk"],
+   ["Gula darah puasa",50000,""],
+   ["Profil lipid lengkap (kolesterol)",260000,""],
+   ["HbA1c",190000,""],
+   ["Darah lengkap",130000,""],
+   ["Hepatitis B (HBsAg)",150000,""],
+   ["Hepatitis C",150000,""],
+   ["Hemoglobin — skrining anemia",35000,""],
+   ["Skrining kanker serviks",250000,""],
+   ["Skrining kanker usus/paru",200000,""] ]}
+];
+
+var MYTHS=[
+ ["Harus menunggu ulang tahun dulu baru bisa daftar","Sejak 9 Februari 2026, pendaftaran CKG bisa dilakukan kapan saja sepanjang tahun — tidak perlu menunggu hari ulang tahun."],
+ ["Hanya untuk peserta BPJS yang aktif","CKG terbuka untuk peserta maupun bukan peserta JKN/BPJS Kesehatan. Status kepesertaan tidak menentukan hakmu."],
+ ["Cek kesehatan cuma buat orang yang sedang sakit","Justru sebaliknya: CKG adalah deteksi dini untuk orang yang merasa sehat, supaya penyakit ketahuan sebelum bergejala."],
+ ["Di puskesmas nanti tetap diminta bayar","CKG sepenuhnya gratis, dibiayai APBN/APBD. Tidak ada biaya pendaftaran maupun pemeriksaan."],
+ ["Anak sekolah mendaftar sendiri","Anak usia 7–17 tahun diperiksa di sekolah lewat CKG Sekolah dan didaftarkan oleh orang tua/wali melalui profil tertaut."]
+];
+
+var CHECKLIST=[
+ ["KTP / KIA / Kartu Keluarga","Dokumen identitas yang dipakai saat pendaftaran"],
+ ["Buku KIA","Untuk balita"],
+ ["Buku kesehatan lansia","Bila punya"],
+ ["Nomor WhatsApp aktif","Untuk menerima tiket dan pengingat jadwal"],
+ ["Catatan obat & riwayat penyakit","Obat yang sedang diminum dan penyakit yang pernah diderita"],
+ ["Isi skrining mandiri","Muncul di SATUSEHAT Mobile setelah tiket terbit"],
+ ["Puasa 8–10 jam, hanya boleh air putih","Bila usia 40+"]
+];
+
+function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
+function save(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+function fmtRp(n){return "Rp "+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");}
+function parseDob(str){if(!str)return null;var p=str.split("-");if(p.length!==3)return null;var d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d.getTime())?null:d;}
+function ageInfo(dob){
+  var now=new Date();now.setHours(0,0,0,0);
+  var years=now.getFullYear()-dob.getFullYear();
+  var m=now.getMonth()-dob.getMonth();
+  if(m<0||(m===0&&now.getDate()<dob.getDate()))years--;
+  var next=new Date(now.getFullYear(),dob.getMonth(),dob.getDate());
+  if(next<now)next=new Date(now.getFullYear()+1,dob.getMonth(),dob.getDate());
+  var days=Math.round((next-now)/86400000);
+  var daysOld=Math.round((now-dob)/86400000);
+  return {years:years,daysToBday:days,daysOld:daysOld};
+}
+function groupFor(info){
+  if(info.daysOld<=2)return GROUPS[0];
+  if(info.years<=6)return GROUPS[1];
+  if(info.years<=17)return GROUPS[2];
+  if(info.years<=59)return GROUPS[3];
+  return GROUPS[4];
+}
+function itemsFor(group,age,jk){
+  if(group.id==="dewasa"){
+    return group.items.filter(function(it){
+      if(it.indexOf("perempuan, mulai 30")>-1)return jk==="Perempuan"&&age>=30;
+      if(it.indexOf("mulai 45")>-1)return age>=45;
+      if(it.indexOf("mulai 40")>-1)return age>=40;
+      return true;
+    });
+  }
+  if(group.id==="lansia"){
+    return ["Pengukuran tekanan darah","Gula darah","Pemeriksaan status gizi","Penilaian kebiasaan merokok","Penilaian aktivitas fisik","Pemeriksaan gigi","Pemeriksaan mata","Pemeriksaan telinga","Skrining kesehatan jiwa","Skrining tuberkulosis","Skrining hepatitis B dan C","Skrining jantung, ginjal, dan risiko stroke","Pemeriksaan geriatri"];
+  }
+  return group.items;
+}
+function sudahKey(nama,dobStr){return (nama||"").trim().toLowerCase()+"|"+dobStr;}
+function checkSvg(color){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';}
+
+/* COUNT-UP */
+(function(){
+  var el=document.getElementById("countUp"),target=114,start=null,dur=1600;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function step(ts){
+    if(!start)start=ts;
+    var p=Math.min((ts-start)/dur,1);
+    el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(step);
+  }
+  if(reduced){el.textContent=target;}else{requestAnimationFrame(step);}
+  setTimeout(function(){document.getElementById("targetFill").style.width=(114/130*100)+"%";},200);
+})();
+
+/* ACCORDION */
+var accWrap=document.getElementById("accWrap");
+GROUPS.forEach(function(g){
+  var d=document.createElement("details");d.className="acc";d.id="acc-"+g.id;
+  var lis=g.items.map(function(i){return "<li>"+i+"</li>";}).join("");
+  d.innerHTML='<summary><span class="acc-title">'+g.name+'<span class="acc-age">Usia '+g.ageLabel+'</span></span><span class="tag tag-teal" data-mine style="display:none">Ini kelompokmu</span><svg class="acc-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="acc-body"><ul>'+lis+'</ul><div class="place-line"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Tempat: '+g.place+'</span></div></div>';
+  accWrap.appendChild(d);
+});
+
+/* VALUE */
+var valWrap=document.getElementById("valWrap");
+VALUE.forEach(function(v){
+  var d=document.createElement("details");d.className="val-item";
+  if(v.special){
+    d.innerHTML='<summary><span class="val-name">'+v.name+'</span><span class="val-total" style="font-size:15px">Tak ternilai</span></summary><div class="val-body"><p class="val-note" style="font-size:15px;color:var(--ink-soft)">'+v.special+'</p></div>';
+  }else{
+    var total=v.rows.reduce(function(s,r){return s+r[1];},0);
+    var rows=v.rows.map(function(r){
+      var price=r[1]===0?'Rp 0 <span class="val-note">— biasanya sudah termasuk</span>':fmtRp(r[1]);
+      return '<div class="val-row"><span>'+r[0]+'</span><span class="price">'+price+'</span></div>';
+    }).join("");
+    d.innerHTML='<summary><span class="val-name">'+v.name+'</span><span class="val-total">'+fmtRp(total)+'</span></summary><div class="val-body">'+rows+'<div class="val-row" style="font-weight:800"><span>Total perkiraan kalau bayar sendiri</span><span class="price">'+fmtRp(total)+'</span></div><p class="val-note">Di CKG: Rp 0. Rincian kondisional (mis. skrining kanker sesuai usia &amp; jenis kelamin) sudah termasuk dalam total perkiraan kelompok dewasa/lansia.</p></div>';
+  }
+  valWrap.appendChild(d);
+});
+
+/* MYTHS */
+var mythWrap=document.getElementById("mythWrap");
+MYTHS.forEach(function(m){
+  var div=document.createElement("div");div.className="myth";
+  div.innerHTML='<div class="myth-claim"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span style="flex:1">“'+m[0]+'”</span><span class="verdict">MITOS</span></div><div class="myth-fact">'+checkSvg("#0E7C66")+'<span style="flex:1"><strong>Faktanya:</strong> '+m[1]+'</span><span class="verdict verdict-fact">FAKTA</span></div>';
+  mythWrap.appendChild(div);
+});
+
+/* CHECKLIST */
+var clState=load(LS_CHECK,[]);
+var clList=document.getElementById("clList");
+CHECKLIST.forEach(function(c,i){
+  var lab=document.createElement("label");lab.className="cl-item";
+  lab.innerHTML='<input type="checkbox" data-i="'+i+'"'+(clState[i]?" checked":"")+'><span class="cl-textwrap"><span class="cl-text">'+c[0]+'</span><span class="cl-sub">'+c[1]+'</span></span>';
+  clList.appendChild(lab);
+});
+function renderCl(){
+  var done=clState.filter(Boolean).length;
+  document.getElementById("clCount").textContent=done+" dari "+CHECKLIST.length+" siap";
+  document.getElementById("clFill").style.width=(done/CHECKLIST.length*100)+"%";
+}
+clList.addEventListener("change",function(e){
+  var i=+e.target.getAttribute("data-i");clState[i]=e.target.checked;save(LS_CHECK,clState);renderCl();
+});
+document.getElementById("btnResetCl").addEventListener("click",function(){
+  clState=CHECKLIST.map(function(){return false;});save(LS_CHECK,clState);
+  clList.querySelectorAll("input").forEach(function(inp){inp.checked=false;});renderCl();
+});
+renderCl();
+
+/* COPY WA */
+document.getElementById("btnCopyWa").addEventListener("click",function(){
+  var label=document.getElementById("copyLabel");
+  function done(){label.textContent="Tersalin";setTimeout(function(){label.textContent="Salin nomor";},2000);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText("081110500567").then(done,done);}
+  else{
+    var ta=document.createElement("textarea");ta.value="081110500567";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();
+  }
+});
+
+/* CONFETTI */
+var confettiDone=false;
+function fireConfetti(){
+  if(confettiDone)return;confettiDone=true;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var box=document.getElementById("confetti");
+  var colors=["#0E7C66","#E4572E","#F6C445","#0E3B2E"];
+  for(var i=0;i<70;i++){
+    var s=document.createElement("span");s.className="confetti-piece";
+    var sz=6+Math.random()*7;
+    s.style.left=Math.random()*100+"%";
+    s.style.width=sz+"px";s.style.height=(sz*0.6)+"px";
+    s.style.background=colors[i%colors.length];
+    s.style.animationDuration=(1.6+Math.random()*1.4)+"s";
+    s.style.animationDelay=(Math.random()*0.35)+"s";
+    box.appendChild(s);
+  }
+  setTimeout(function(){box.innerHTML="";},3800);
+}
+
+/* CEK JATAHKU */
+var currentKey=null;
+var sudahMap=load(LS_SUDAH,{});
+document.getElementById("jatahForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nama=document.getElementById("fNama").value.trim();
+  var dobStr=document.getElementById("fDob").value;
+  var jk=document.querySelector('input[name="jk"]:checked').value;
+  var err=document.getElementById("formError");
+  var card=document.getElementById("resultCard");
+  function fail(msg){err.textContent=msg;err.classList.add("show");card.classList.remove("show");}
+  if(!dobStr){fail("Tanggal lahir belum diisi. Kolom ini wajib — tanpa tanggal lahir, kelompok usia dan jatahmu tidak bisa ditentukan.");return;}
+  var dob=parseDob(dobStr);
+  var today=new Date();today.setHours(0,0,0,0);
+  if(!dob||dob>today){fail("Tanggal lahir tidak boleh di masa depan. Periksa lagi tanggal, bulan, dan tahun lahirmu.");return;}
+  err.classList.remove("show");
+  var info=ageInfo(dob),group=groupFor(info);
+  currentKey=sudahKey(nama,dobStr);
+  var used=!!sudahMap[currentKey];
+  renderResult(nama,info,group,jk,used);
+  if(!used)fireConfetti();
+  card.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+function renderResult(nama,info,group,jk,used){
+  var card=document.getElementById("resultCard");
+  card.classList.add("show");
+  card.className="result-card show "+(used?"dipakai":"berhak");
+  var year=new Date().getFullYear();
+  document.getElementById("resultTag").textContent=used?("Jatah "+year+" sudah dipakai"):("Jatah "+year);
+  document.getElementById("resultStatus").textContent=used?"Jatah tahun ini sudah kamu pakai. Kerja bagus sudah cek!":"Kamu berhak CKG tahun ini";
+  var ageTxt=info.years<1?"di bawah 1 tahun":info.years+" tahun";
+  document.getElementById("resultMeta").textContent=(nama?nama+" · ":"")+"Usia "+ageTxt+" · Kelompok: "+group.name+" ("+group.ageLabel+")";
+  var items=itemsFor(group,info.years,jk);
+  var checkColor=used?"#0E7C66":"#F6C445";
+  document.getElementById("resultChecks").innerHTML=items.map(function(i){return "<li>"+checkSvg(checkColor)+"<span>"+i+"</span></li>";}).join("");
+  var note=document.getElementById("resultNote"),noteHtml="";
+  if(info.years>=40)noteHtml+="<strong>Usia 40+:</strong> wajib puasa 8–10 jam sebelum pemeriksaan (hanya boleh minum air putih).<br>";
+  if(group.id==="sekolah")noteHtml+="<strong>CKG Sekolah:</strong> pemeriksaan dilakukan di sekolah dan pendaftaran dilakukan oleh orang tua/wali.<br>";
+  if(group.id==="bayi")noteHtml+="Pemeriksaan dilakukan di fasilitas kesehatan tempat persalinan, pada usia 2 hari.<br>";
+  if(group.id==="balita"&&info.years<1)noteHtml+="Bayi usia 1-11 bulan memakai jalur KIA (Buku Kesehatan Ibu dan Anak), bukan CKG umum — cek sesuai jadwal KIA.<br>";
+  noteHtml+="Tempat: "+group.place;
+  note.innerHTML=noteHtml;note.style.display="block";
+  var C=251.3;
+  var ring=document.getElementById("ringFg");
+  ring.style.strokeDashoffset=C*(info.daysToBday/365);
+  document.getElementById("ringNum").textContent=info.daysToBday;
+  document.getElementById("btnSudah").style.display=used?"none":"block";
+  var nj=document.getElementById("nextJatah");
+  if(used){nj.style.display="block";nj.textContent="Jatah berikutnya: 1 Januari "+(year+1)+" — berlaku sepanjang tahun "+(year+1)+", bisa diambil kapan saja.";}
+  else nj.style.display="none";
+  /* accordion sync */
+  GROUPS.forEach(function(g){
+    var d=document.getElementById("acc-"+g.id);
+    var mine=d.querySelector("[data-mine]");
+    if(g.id===group.id){d.open=true;mine.style.display="inline-block";}
+    else mine.style.display="none";
+  });
+}
+document.getElementById("btnSudah").addEventListener("click",function(){
+  if(!currentKey)return;
+  sudahMap[currentKey]=true;save(LS_SUDAH,sudahMap);
+  var nama=document.getElementById("fNama").value.trim();
+  var dob=parseDob(document.getElementById("fDob").value);
+  var jk=document.querySelector('input[name="jk"]:checked').value;
+  var info=ageInfo(dob);
+  renderResult(nama,info,groupFor(info),jk,true);
+  renderFamily();
+});
+
+/* KELUARGA */
+var profiles=load(LS_PROFILES,[]);
+function renderFamily(){
+  var list=document.getElementById("famList");list.innerHTML="";
+  document.getElementById("famEmpty").style.display=profiles.length?"none":"block";
+  profiles.forEach(function(p,idx){
+    var dob=parseDob(p.dob);if(!dob)return;
+    var info=ageInfo(dob),group=groupFor(info);
+    var used=!!sudahMap[sudahKey(p.nama,p.dob)];
+    var row=document.createElement("div");row.className="fam-item";
+    row.innerHTML='<div class="fam-avatar">'+(p.nama.trim().charAt(0).toUpperCase()||"?")+'</div><div class="fam-info"><button type="button" class="fam-name">'+p.nama+'</button><div class="fam-meta">Usia '+(info.years<1?"< 1":info.years)+' tahun · '+group.name+' · '+p.jk+'</div></div><span class="fam-status '+(used?"st-used":"st-ok")+'">'+(used?"Sudah dipakai":"Berhak "+new Date().getFullYear())+'</span>';
+    var del=document.createElement("button");del.type="button";del.className="icon-btn";del.setAttribute("aria-label","Hapus profil "+p.nama);
+    del.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+    del.addEventListener("click",function(){
+      showConfirm("Hapus profil "+p.nama+" dari Keluarga Saya?",function(){
+        profiles.splice(idx,1);save(LS_PROFILES,profiles);renderFamily();
+      });
+    });
+    row.querySelector(".fam-name").addEventListener("click",function(){
+      document.getElementById("fNama").value=p.nama;
+      document.getElementById("fDob").value=p.dob;
+      document.querySelectorAll('input[name="jk"]').forEach(function(r){r.checked=(r.value===p.jk);});
+      document.getElementById("cek-jatah").scrollIntoView({behavior:"smooth"});
+    });
+    row.appendChild(del);list.appendChild(row);
+  });
+}
+document.getElementById("famForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nama=document.getElementById("famNama").value.trim();
+  var dobStr=document.getElementById("famDob").value;
+  var jk=document.querySelector('input[name="famJk"]:checked').value;
+  var err=document.getElementById("famError");
+  function fail(m){err.textContent=m;err.classList.add("show");}
+  if(profiles.length>=6){fail("Maksimal 6 profil keluarga. Hapus salah satu profil dulu untuk menambah yang baru.");return;}
+  if(!nama){fail("Nama profil belum diisi.");return;}
+  if(!dobStr){fail("Tanggal lahir belum diisi.");return;}
+  var dob=parseDob(dobStr),today=new Date();today.setHours(0,0,0,0);
+  if(!dob||dob>today){fail("Tanggal lahir tidak boleh di masa depan.");return;}
+  err.classList.remove("show");
+  profiles.push({nama:nama,dob:dobStr,jk:jk});save(LS_PROFILES,profiles);
+  document.getElementById("famNama").value="";document.getElementById("famDob").value="";
+  renderFamily();
+});
+renderFamily();
+
+/* CONFIRM DIALOG (in-page, no native confirm) */
+var confirmOverlay=document.createElement("div");
+confirmOverlay.style.cssText="display:none;position:fixed;inset:0;background:rgba(14,59,46,.55);z-index:80;align-items:center;justify-content:center;padding:20px";
+confirmOverlay.innerHTML='<div style="background:#fff;border-radius:18px;padding:24px;max-width:360px;width:100%"><p id="cfMsg" style="font-weight:700;margin-bottom:18px"></p><div style="display:flex;gap:10px"><button type="button" id="cfCancel" class="btn btn-ghost btn-small" style="flex:1">Batal</button><button type="button" id="cfOk" class="btn btn-small" style="flex:1;background:var(--coral-deep);color:#fff">Hapus</button></div></div>';
+document.body.appendChild(confirmOverlay);
+var confirmCb=null;
+function showConfirm(msg,cb){
+  document.getElementById("cfMsg").textContent=msg;confirmCb=cb;
+  confirmOverlay.style.display="flex";
+}
+document.getElementById("cfCancel").addEventListener("click",function(){confirmOverlay.style.display="none";confirmCb=null;});
+document.getElementById("cfOk").addEventListener("click",function(){confirmOverlay.style.display="none";if(confirmCb)confirmCb();confirmCb=null;});
+confirmOverlay.addEventListener("click",function(e){if(e.target===confirmOverlay){confirmOverlay.style.display="none";confirmCb=null;}});
+})();
+</script>
+</body>
+</html>
